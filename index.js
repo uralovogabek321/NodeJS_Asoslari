@@ -37,6 +37,15 @@ const server = http.createServer((req, res) => {
           res.end(content);
         },
       );
+    } else if (req.url === "/api/admin") {
+      res.statusCode = 200;
+      res.setHeader("Content-Type", "text/json");
+
+      const admin = {
+        name: "Og'abek",
+        job: "Teacher, Mentor, Backend Developer",
+      };
+      res.end(JSON.stringify(admin));
     }
   } else if (req.method === "POST") {
     res.statusCode = 200;
