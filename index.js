@@ -1,4 +1,7 @@
 const http = require("http");
+const fs = require("fs");
+const path = require("path");
+
 const hostname = "localhost";
 const port = 3000;
 
@@ -6,13 +9,35 @@ const server = http.createServer((req, res) => {
   if (req.method === "GET") {
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/html");
-    res.end(`
-        <h2>Send name</h2>
-        <form method="post" action"/">
-            <input name="name" type="text" placeholder="Enter your name"/>
-            <button type="submit">Send name</button>
-        </form>
-    `);
+
+    if (req.url === "/") {
+      fs.readFile(
+        path.join(__dirname, "templates", "index.html"),
+        "utf-8",
+        (err, content) => {
+          if (err) throw new Error();
+          res.end(content);
+        },
+      );
+    } else if (req.url === "/about") {
+      fs.readFile(
+        path.join(__dirname, "templates", "about.html"),
+        "utf-8",
+        (err, content) => {
+          if (err) throw new Error();
+          res.end(content);
+        },
+      );
+    } else if (req.url === "/contact") {
+      fs.readFile(
+        path.join(__dirname, "templates", "contact.html"),
+        "utf-8",
+        (err, content) => {
+          if (err) throw new Error();
+          res.end(content);
+        },
+      );
+    }
   } else if (req.method === "POST") {
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/html");
